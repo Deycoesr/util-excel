@@ -1,5 +1,6 @@
 package me.deycoesr.util.excel.loader.impl;
 
+import org.apache.poi.ss.usermodel.DateUtil;
 import org.springframework.lang.Nullable;
 import me.deycoesr.util.excel.exception.DateParseException;
 import me.deycoesr.util.excel.loader.Loader;
@@ -15,11 +16,12 @@ import java.util.Date;
  * @since Monday 02 Dec 2019 11:48
  */
 public final class LoadDate implements Loader<Date> {
+
     @Nullable
     @Override
     public final Date load(Cell cell, ExcelColumnInfo excelColumnInfo) {
         try {
-            if (HSSFDateUtil.isCellDateFormatted(cell)) {
+            if (DateUtil.isCellDateFormatted(cell)) {
                 return cell.getDateCellValue();
             } else {
                 return null;

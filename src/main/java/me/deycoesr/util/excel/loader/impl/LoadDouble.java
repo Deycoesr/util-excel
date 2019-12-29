@@ -12,9 +12,11 @@ import org.apache.poi.ss.usermodel.Cell;
  * @since Monday 02 Dec 2019 11:45
  */
 public final class LoadDouble implements Loader<Double> {
+
     @Nullable
     @Override
     public final Double load(Cell cell, ExcelColumnInfo excelColumnInfo) {
         return LoadNumber.loadNumber(cell, excelColumnInfo).map(Number::doubleValue).orElse(null);
     }
+
 }

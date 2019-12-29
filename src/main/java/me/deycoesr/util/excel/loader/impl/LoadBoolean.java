@@ -15,6 +15,8 @@ import org.springframework.lang.Nullable;
  * @since Monday 02 Dec 2019 11:48
  */
 public final class LoadBoolean implements Loader<Boolean> {
+
+    @SuppressWarnings("deprecation")
     @Nullable
     @Override
     public final Boolean load(Cell cell, ExcelColumnInfo excelColumnInfo) {

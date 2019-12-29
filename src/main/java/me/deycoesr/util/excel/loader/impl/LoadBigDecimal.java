@@ -16,6 +16,7 @@ import java.math.BigDecimal;
  * @since Monday 09 December 2019 17:51
  */
 public final class LoadBigDecimal implements Loader<BigDecimal> {
+
     @Nullable
     @Override
     public final BigDecimal load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadFiledException {
@@ -23,4 +24,5 @@ public final class LoadBigDecimal implements Loader<BigDecimal> {
                 .map(number -> NumberUtils.toScaledBigDecimal(number.toString()))
                 .orElse(null);
     }
+
 }

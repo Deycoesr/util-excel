@@ -18,6 +18,8 @@ import org.apache.poi.ss.usermodel.CellType;
  * @since Monday 09 December 2019 17:39
  */
 public final class LoadCharacter implements Loader<Character> {
+
+    @SuppressWarnings("deprecation")
     @Nullable
     @Override
     public final Character load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadFiledException {

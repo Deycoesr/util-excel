@@ -17,6 +17,8 @@ import java.util.Optional;
  * @since Monday 02 Dec 2019 11:42
  */
 public final class LoadNumber {
+
+    @SuppressWarnings("deprecation")
     public static Optional<Number> loadNumber(Cell cell, ExcelColumnInfo excelColumnInfo) {
         cell.setCellType(CellType.STRING);
         String cellValue = cell.getStringCellValue();

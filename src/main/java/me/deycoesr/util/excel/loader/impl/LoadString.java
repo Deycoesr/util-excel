@@ -17,6 +17,8 @@ import org.apache.poi.ss.usermodel.CellType;
  * @since Monday 02 Dec 2019 11:37
  */
 public final class LoadString implements Loader<String> {
+
+    @SuppressWarnings("deprecation")
     @Nullable
     @Override
     public final String load(Cell cell, ExcelColumnInfo excelColumnInfo) {
@@ -37,4 +39,5 @@ public final class LoadString implements Loader<String> {
             return cellValue.trim();
         }
     }
+
 }

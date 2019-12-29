@@ -14,6 +14,7 @@ import java.util.Objects;
  */
 public class LoaderAdapter<T> {
 
+    @SuppressWarnings("unchecked")
     public LoaderAdapter(T obj, int qualified) {
         this.obj = obj;
         this.clazz = (Class<T>) obj.getClass();

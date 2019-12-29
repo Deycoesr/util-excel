@@ -12,9 +12,11 @@ import org.apache.poi.ss.usermodel.Cell;
  * @since Monday 02 Dec 2019 11:41
  */
 public final class LoadInteger implements Loader<Integer> {
+
     @Nullable
     @Override
     public final Integer load(Cell cell, ExcelColumnInfo excelColumnInfo) {
         return LoadNumber.loadNumber(cell, excelColumnInfo).map(Number::intValue).orElse(null);
     }
+
 }
