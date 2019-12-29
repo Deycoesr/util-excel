@@ -1,6 +1,6 @@
 package me.deycoesr.util.excel.loader.impl;
 
-import com.sun.istack.internal.Nullable;
+import org.springframework.lang.Nullable;
 import me.deycoesr.util.excel.common.LoadNumber;
 import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;

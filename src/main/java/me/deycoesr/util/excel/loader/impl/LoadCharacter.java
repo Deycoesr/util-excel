@@ -1,6 +1,6 @@
 package me.deycoesr.util.excel.loader.impl;
 
-import com.sun.istack.internal.Nullable;
+import org.springframework.lang.Nullable;
 import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.exception.LimitedValueException;
 import me.deycoesr.util.excel.exception.LoadFiledException;

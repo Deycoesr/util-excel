@@ -1,9 +1,9 @@
 package me.deycoesr.util.excel.loader;
 
-import com.sun.istack.internal.Nullable;
 import me.deycoesr.util.excel.exception.LoadFiledException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.poi.ss.usermodel.Cell;
+import org.springframework.lang.Nullable;
 
 /**
  * @author Deycoesr@gmail.com
