@@ -18,11 +18,12 @@ import java.util.concurrent.TimeUnit;
  */
 public class ExcelTest {
 
+    private final static String rootPath = ExcelTest.class.getResource("/").getPath();
+
     /**
      * 并发测试
      */
     public static void main(String[] args) {
-        final String rootPath = ExcelTest.class.getResource("/").getPath();
         for (int j = 0; j < 6; j++) {
             new Thread(() -> {
                 for (int i = 0; i < 3000; i++) {
@@ -49,7 +50,9 @@ public class ExcelTest {
     }
 
     @Test
-    public void otherTest() {
-
+    public void otherTest() throws FileNotFoundException {
+        FileInputStream fis = new FileInputStream(new File(rootPath + "TEST.xlsx"));
+        List<TestModel> read = ExcelReader.read(TestModel.class, fis);
+        read.forEach(System.out::println);
     }
 }
