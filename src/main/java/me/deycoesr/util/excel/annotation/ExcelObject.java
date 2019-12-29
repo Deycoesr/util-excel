@@ -1,0 +1,37 @@
+package me.deycoesr.util.excel.annotation;
+
+import me.deycoesr.util.excel.exception.MultipleValidateException;
+import org.apache.commons.lang3.StringUtils;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+/**
+ * @author Deycoesr@gmail.com
+ * @version 0.0.1
+ * @since Thursday 28 Nov 2019 10:25
+ */
+@Target({ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ExcelObject {
+
+    /**
+     * 标题行数
+     */
+    int headRow() default 1;
+
+    /**
+     * 是否开启捕捉多个验证异常
+     * 如果有异常最终会抛出 {@link MultipleValidateException}
+     */
+    boolean multipleValidateException() default false;
+
+    int sheetAt() default 0;
+
+    /**
+     * 当值不等于空时 {@link StringUtils#isBlank(CharSequence)} 时就以该值为准 {@link #sheetAt()} 无效
+     */
+    String sheetName() default "";
+}

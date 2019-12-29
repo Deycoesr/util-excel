@@ -1,0 +1,26 @@
+package me.deycoesr.util.excel.loader.impl;
+
+import com.sun.istack.internal.Nullable;
+import me.deycoesr.util.excel.common.LoadNumber;
+import me.deycoesr.util.excel.exception.LoadFiledException;
+import me.deycoesr.util.excel.loader.Loader;
+import me.deycoesr.util.excel.model.ExcelColumnInfo;
+import org.apache.commons.lang3.math.NumberUtils;
+import org.apache.poi.ss.usermodel.Cell;
+
+import java.math.BigDecimal;
+
+/**
+ * @author Deycoesr@gmail.com
+ * @version 0.0.3
+ * @since Monday 09 December 2019 17:51
+ */
+public final class LoadBigDecimal implements Loader<BigDecimal> {
+    @Nullable
+    @Override
+    public final BigDecimal load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadFiledException {
+        return LoadNumber.loadNumber(cell, excelColumnInfo)
+                .map(number -> NumberUtils.toScaledBigDecimal(number.toString()))
+                .orElse(null);
+    }
+}
