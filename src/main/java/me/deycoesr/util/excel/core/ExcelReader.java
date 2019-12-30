@@ -161,8 +161,8 @@ public class ExcelReader {
         return result;
     }
 
+    @SuppressWarnings("deprecation")
     private static void fullHead(Row head, Map<String, ExcelColumnInfo> excelColumnInfoMap) {
-        // 获得属性对应的列
         Collection<ExcelColumnInfo> values = excelColumnInfoMap.values();
         for (Cell cell : head) {
             cell.setCellType(CellType.STRING);

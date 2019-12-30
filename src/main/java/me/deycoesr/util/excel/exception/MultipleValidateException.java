@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 public class MultipleValidateException extends ValidateException {
 
     private static final long serialVersionUID = -7215639260989141345L;
+
     private List<?> finalResult = Collections.emptyList();
 
     private List<ValidateException> messages = new LinkedList<>();
