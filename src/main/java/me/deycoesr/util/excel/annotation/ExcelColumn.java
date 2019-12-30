@@ -21,6 +21,7 @@ import java.lang.annotation.Target;
  * {@link Float}
  * {@link Integer}
  * {@link String}
+ * {@link Long}
  * </p>
  *
  * @author Deycoesr@gmail.com

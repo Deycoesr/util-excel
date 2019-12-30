@@ -6,9 +6,11 @@ import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.poi.ss.usermodel.Cell;
 
+import java.util.Objects;
+
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
+ * @version 0.0.4
  * @since Monday 02 Dec 2019 11:45
  */
 public final class LoadDouble implements Loader<Double> {
@@ -16,7 +18,8 @@ public final class LoadDouble implements Loader<Double> {
     @Nullable
     @Override
     public final Double load(Cell cell, ExcelColumnInfo excelColumnInfo) {
-        return LoadNumber.loadNumber(cell, excelColumnInfo).map(Number::doubleValue).orElse(null);
+        Number number = LoadNumber.loadNumber(cell, excelColumnInfo);
+        return Objects.isNull(number) ? null : number.doubleValue();
     }
 
 }

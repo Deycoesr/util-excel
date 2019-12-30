@@ -9,10 +9,11 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.springframework.lang.Nullable;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
+ * @version 0.0.4
  * @since Monday 09 December 2019 17:51
  */
 public final class LoadBigDecimal implements Loader<BigDecimal> {
@@ -20,9 +21,8 @@ public final class LoadBigDecimal implements Loader<BigDecimal> {
     @Nullable
     @Override
     public final BigDecimal load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadFiledException {
-        return LoadNumber.loadNumber(cell, excelColumnInfo)
-                .map(number -> NumberUtils.toScaledBigDecimal(number.toString()))
-                .orElse(null);
+        Number number = LoadNumber.loadNumber(cell, excelColumnInfo);
+        return Objects.isNull(number) ? null : NumberUtils.toScaledBigDecimal(number.toString());
     }
 
 }

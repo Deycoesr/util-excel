@@ -6,6 +6,8 @@ import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.poi.ss.usermodel.Cell;
 
+import java.util.Objects;
+
 /**
  * @author Deycoesr@gmail.com
  * @version 0.0.2
@@ -16,7 +18,8 @@ public final class LoadInteger implements Loader<Integer> {
     @Nullable
     @Override
     public final Integer load(Cell cell, ExcelColumnInfo excelColumnInfo) {
-        return LoadNumber.loadNumber(cell, excelColumnInfo).map(Number::intValue).orElse(null);
+        Number number = LoadNumber.loadNumber(cell, excelColumnInfo);
+        return Objects.isNull(number) ? null : number.intValue();
     }
 
 }

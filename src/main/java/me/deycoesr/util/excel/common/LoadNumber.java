@@ -8,23 +8,23 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
-
-import java.util.Optional;
+import org.springframework.lang.Nullable;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
+ * @version 0.0.4
  * @since Monday 02 Dec 2019 11:42
  */
 public final class LoadNumber {
 
+    @Nullable
     @SuppressWarnings("deprecation")
-    public static Optional<Number> loadNumber(Cell cell, ExcelColumnInfo excelColumnInfo) {
+    public static Number loadNumber(Cell cell, ExcelColumnInfo excelColumnInfo) {
         cell.setCellType(CellType.STRING);
         String cellValue = cell.getStringCellValue();
         if (StringUtils.isBlank(cellValue)) {
             if (excelColumnInfo.isBlank()) {
-                return Optional.empty();
+                return null;
             } else {
                 throw new NotBlankException(excelColumnInfo, cell, "不能为空格");
             }
@@ -55,6 +55,6 @@ public final class LoadNumber {
                 }
             }
         }
-        return Optional.ofNullable(resultNumber);
+        return resultNumber;
     }
 }

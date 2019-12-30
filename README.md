@@ -36,10 +36,10 @@ public class TestModel {
     @ExcelColumn(value = "信息", require = false)
     private String message;
 
-    private final static String rootPath = TestModel.class.getResource("/").getPath();
+    private final static String ROOT_PATH = TestModel.class.getResource("/").getPath();
 
     public void main(String[] args) throws FileNotFoundException {
-        FileInputStream fis = new FileInputStream(new File(rootPath + "TEST.xlsx"));
+        FileInputStream fis = new FileInputStream(new File(ROOT_PATH + "TEST.xlsx"));
         List<TestModel> read = ExcelReader.read(TestModel.class, fis);
         read.forEach(System.out::println);
     }

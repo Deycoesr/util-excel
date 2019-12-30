@@ -6,7 +6,6 @@ import me.deycoesr.util.excel.model.TestModel;
 import org.junit.Assert;
 import org.junit.Test;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.List;
@@ -21,11 +20,14 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class ExcelTest {
 
-    private final static String rootPath = ExcelTest.class.getResource("/").getPath();
+    private final static String ROOT_PATH = ExcelTest.class.getResource("/").getPath();
 
+    /**
+     * 基本测试
+     */
     @Test
-    public void otherTest() throws FileNotFoundException {
-        FileInputStream fis = new FileInputStream(new File(rootPath + "TEST.xlsx"));
+    public void baseTest() throws FileNotFoundException {
+        FileInputStream fis = new FileInputStream(ROOT_PATH + "TEST.xlsx");
         List<TestModel> read = ExcelReader.read(TestModel.class, fis);
         Assert.assertFalse(read.isEmpty());
         read.forEach(item -> log.info(item.toString()));
@@ -40,7 +42,7 @@ public class ExcelTest {
                 for (int i = 0; i < 3000; i++) {
                     List<TestModel> handle = null;
                     try {
-                        handle = ExcelReader.read(TestModel.class, new FileInputStream(new File(rootPath + "TEST.xlsx")));
+                        handle = ExcelReader.read(TestModel.class, new FileInputStream(ROOT_PATH + "TEST.xlsx"));
                     } catch (FileNotFoundException ignored) {
                     }
                     if (Objects.isNull(handle)) {

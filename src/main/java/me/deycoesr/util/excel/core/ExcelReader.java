@@ -38,8 +38,8 @@ public class ExcelReader {
             annotation = Definition.DEFAULT_EXCEL_OBJECT;
         }
         int headRow;
-        if (annotation.headRow() > 0) {
-            headRow = annotation.headRow() - 1;
+        if (annotation.headRow() > -1) {
+            headRow = annotation.headRow();
         } else {
             throw new IllegalArgumentException();
         }
