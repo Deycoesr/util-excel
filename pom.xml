@@ -58,10 +58,6 @@
                     <encoding>UTF-8</encoding>
                     <target>1.8</target>
                     <source>1.8</source>
-                    <compilerArguments>
-                        <bootclasspath>${java.home}\lib\rt.jar</bootclasspath>
-                        <bootclasspath>${java.home}\lib\jce.jar</bootclasspath>
-                    </compilerArguments>
                 </configuration>
             </plugin>
         </plugins>
