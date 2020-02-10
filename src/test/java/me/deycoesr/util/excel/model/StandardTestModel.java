@@ -2,8 +2,11 @@ package me.deycoesr.util.excel.model;
 
 import lombok.Data;
 import lombok.experimental.Accessors;
+import me.deycoesr.util.excel.annotation.Convert;
 import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.annotation.ExcelObject;
+import me.deycoesr.util.excel.enums.GenderEnum;
+import me.deycoesr.util.excel.enums.convert.GenderEnumConverter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -11,12 +14,12 @@ import java.util.Date;
 /**
  * @author Deycoesr@gmail.com
  * @version 0.0.1
- * @since Sunday 29 December 2019 15:35
+ * @since Monday 10 February 2020 22:30
  */
 @Data
 @Accessors(chain = true)
-@ExcelObject(multipleValidateException = true)
-public class TestModel {
+@ExcelObject
+public class StandardTestModel {
 
     @ExcelColumn({"名字"})
     private String name;
@@ -24,11 +27,12 @@ public class TestModel {
     @ExcelColumn(value = {"年龄"}, minNumber = 0, maxNumber = 200)
     private Integer age;
 
-    @ExcelColumn(value = {"地址"}, blankToNull = false)
+    @ExcelColumn(value = {"地址"})
     private String address;
 
+    @Convert(GenderEnumConverter.class)
     @ExcelColumn(value = {"性别"}, limitedValues = {"男", "女"})
-    private Character gender;
+    private GenderEnum gender;
 
     @ExcelColumn({"电话", "手机号"})
     private String phone;

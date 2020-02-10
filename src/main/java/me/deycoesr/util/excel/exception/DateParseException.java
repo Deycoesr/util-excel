@@ -10,7 +10,7 @@ import java.text.ParseException;
  * @version 0.0.3
  * @since Wednesday 27 Nov 2019 22:54
  */
-public class DateParseException extends LoadFiledException {
+public class DateParseException extends ValidateException {
 
     private static final long serialVersionUID = 2108509190032836878L;
 

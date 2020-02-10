@@ -9,7 +9,7 @@ import org.apache.poi.ss.usermodel.Cell;
  * @version 0.0.3
  * @since Monday 02 Dec 2019 10:56
  */
-public class ValidateException extends ExcelHandleException {
+public class ValidateException extends LoadException {
 
     private static final long serialVersionUID = 2040198709295110744L;
 

@@ -1,10 +1,12 @@
 package me.deycoesr.util.excel.util;
 
 import lombok.NonNull;
+import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
@@ -17,7 +19,7 @@ public final class Utils {
     }
 
     public static String getExceptionMessagePrefix(@NonNull ExcelColumnInfo columnInfo, int rowIndex) {
-        return "[ " + columnInfo.getExcelOriginHeadName() + " ]列 [ " + (rowIndex + 1) + " ]行 - ";
+        return "[ " + columnInfo.getExcelOriginHeadName().trim() + " ]列 [ " + (rowIndex + 1) + " ]行 - ";
     }
 
     public static String toFirstUpperCase(@NonNull String str) {
@@ -28,5 +30,13 @@ public final class Utils {
 
     public static String[] deleteWhitespace(@NonNull String[] strings) {
         return Arrays.stream(strings).map(StringUtils::deleteWhitespace).toArray(String[]::new);
+    }
+
+    public static boolean isLoadNullValue(Object o) {
+        return Objects.isNull(o) || Definition.BLANK_STRING.equals(o) || Definition.BLANK_CHARACTER.equals(o);
+    }
+
+    public static boolean nonLoadNullValue(Object o) {
+        return !isLoadNullValue(o);
     }
 }

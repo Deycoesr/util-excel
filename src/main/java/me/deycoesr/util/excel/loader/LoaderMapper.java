@@ -1,11 +1,17 @@
 package me.deycoesr.util.excel.loader;
 
 
+import me.deycoesr.util.excel.common.LoadNumber;
+import me.deycoesr.util.excel.exception.LoadException;
 import me.deycoesr.util.excel.loader.impl.*;
+import me.deycoesr.util.excel.model.ExcelColumnInfo;
+import org.apache.commons.lang3.math.NumberUtils;
+import org.apache.poi.ss.usermodel.Cell;
 
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -20,33 +26,44 @@ public class LoaderMapper {
     static {
         LOADER_MAP.put(String.class, new LoadString());
         LOADER_MAP.put(Date.class, new LoadDate());
-        LOADER_MAP.put(BigDecimal.class, new LoadBigDecimal());
+        LOADER_MAP.put(BigDecimal.class, (cell, excelColumnInfo) -> {
+            String str = LoadNumber.loadNumber(cell, excelColumnInfo, Object::toString);
+            return Objects.isNull(str) ? null : NumberUtils.toScaledBigDecimal(str);
+        });
         {
-            LoadInteger loadInteger = new LoadInteger();
+            Loader<Byte> loadByte = (cell, excelColumnInfo) ->
+                    LoadNumber.loadNumber(cell, excelColumnInfo, Number::byteValue);
+            LOADER_MAP.put(Byte.class, loadByte);
+            LOADER_MAP.put(Byte.TYPE, loadByte);
+        }
+        {
+            Loader<Integer> loadInteger = (cell, excelColumnInfo) ->
+                    LoadNumber.loadNumber(cell, excelColumnInfo, Number::intValue);
             LOADER_MAP.put(Integer.class, loadInteger);
             LOADER_MAP.put(Integer.TYPE, loadInteger);
         }
-
         {
-            LoadLong loadLong = new LoadLong();
+            Loader<Long> loadLong = (cell, excelColumnInfo) ->
+                    LoadNumber.loadNumber(cell, excelColumnInfo, Number::longValue);
             LOADER_MAP.put(Long.class, loadLong);
             LOADER_MAP.put(Long.TYPE, loadLong);
         }
-
         {
-            LoadDouble loadDouble = new LoadDouble();
+            Loader<Double> loadDouble = (cell, excelColumnInfo) ->
+                    LoadNumber.loadNumber(cell, excelColumnInfo, Number::doubleValue);
             LOADER_MAP.put(Double.class, loadDouble);
             LOADER_MAP.put(Double.TYPE, loadDouble);
+        }
+        {
+            Loader<Float> loadFloat = (cell, excelColumnInfo) ->
+                    LoadNumber.loadNumber(cell, excelColumnInfo, Number::floatValue);
+            LOADER_MAP.put(Float.TYPE, loadFloat);
+            LOADER_MAP.put(Float.class, loadFloat);
         }
         {
             LoadBoolean loadBoolean = new LoadBoolean();
             LOADER_MAP.put(Boolean.TYPE, loadBoolean);
             LOADER_MAP.put(Boolean.class, loadBoolean);
-        }
-        {
-            LoadFloat loadFloat = new LoadFloat();
-            LOADER_MAP.put(Float.TYPE, loadFloat);
-            LOADER_MAP.put(Float.class, loadFloat);
         }
         {
             LoadCharacter loadCharacter = new LoadCharacter();
@@ -55,11 +72,7 @@ public class LoaderMapper {
         }
     }
 
-    public static Map<Class<?>, Loader<?>> getMapper() {
-        return LOADER_MAP;
-    }
-
-    public static Loader<?> getLoadFile(Class<?> aClass) {
+    public static Loader<?> get(Class<?> aClass) {
         return LOADER_MAP.get(aClass);
     }
 }

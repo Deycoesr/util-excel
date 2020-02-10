@@ -1,5 +1,7 @@
 package me.deycoesr.util.excel.common;
 
+import com.sun.istack.internal.NotNull;
+import com.sun.istack.internal.Nullable;
 import me.deycoesr.util.excel.exception.ExceededMaximumException;
 import me.deycoesr.util.excel.exception.ExceededMinimumException;
 import me.deycoesr.util.excel.exception.NotBlankException;
@@ -8,18 +10,37 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
-import org.springframework.lang.Nullable;
+
+import java.util.function.Function;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.4
+ * @version 0.0.5
  * @since Monday 02 Dec 2019 11:42
  */
 public final class LoadNumber {
 
+    /**
+     * @param <R> {@link #apply(Number)} 的返回值类型
+     * @author Deycoesr@gmail.com
+     * @version 0.0.1
+     * @since Monday 10 February 2020 18:56
+     */
+    @FunctionalInterface
+    public interface NumberFunction<R> {
+        /**
+         * 详情见 {@link Function#apply(R)}
+         *
+         * @param number 不能为 {@code null}
+         * @return 可能返回 {@code null}
+         */
+        @Nullable
+        R apply(@NotNull Number number);
+    }
+
     @Nullable
     @SuppressWarnings("deprecation")
-    public static Number loadNumber(Cell cell, ExcelColumnInfo excelColumnInfo) {
+    public static <R> R loadNumber(Cell cell, ExcelColumnInfo excelColumnInfo, NumberFunction<R> function) {
         cell.setCellType(CellType.STRING);
         String cellValue = cell.getStringCellValue();
         if (StringUtils.isBlank(cellValue)) {
@@ -31,10 +52,9 @@ public final class LoadNumber {
         }
 
         cellValue = StringUtils.deleteWhitespace(cellValue);
-        Number resultNumber = null;
 
         if (NumberUtils.isCreatable(cellValue)) {
-            resultNumber = NumberUtils.createNumber(cellValue);
+            @NotNull Number resultNumber = NumberUtils.createNumber(cellValue);
             if (excelColumnInfo.isLimitMaxNumber()) {
                 if (resultNumber.doubleValue() > excelColumnInfo.getMaxNumber().doubleValue()) {
                     if (excelColumnInfo.isLimitedNumber()) {
@@ -54,7 +74,9 @@ public final class LoadNumber {
                     }
                 }
             }
+            return function.apply(resultNumber);
+        } else {
+            return null;
         }
-        return resultNumber;
     }
 }

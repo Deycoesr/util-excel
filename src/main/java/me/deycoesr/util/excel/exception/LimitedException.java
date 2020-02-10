@@ -8,7 +8,7 @@ import org.apache.poi.ss.usermodel.Cell;
  * @version 0.0.3
  * @since Wednesday 27 Nov 2019 11:32
  */
-public class LimitedException extends LoadFiledException {
+public class LimitedException extends ValidateException {
     private static final long serialVersionUID = -958841856016154207L;
 
     public LimitedException() {

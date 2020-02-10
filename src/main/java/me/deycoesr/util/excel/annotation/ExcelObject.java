@@ -26,8 +26,11 @@ public @interface ExcelObject {
      * 是否开启捕捉多个验证异常
      * 如果有异常最终会抛出 {@link MultipleValidateException}
      */
-    boolean multipleValidateException() default false;
+    boolean catchValidateException() default false;
 
+    /**
+     * excel sheet 的编号
+     */
     int sheetAt() default 0;
 
     /**

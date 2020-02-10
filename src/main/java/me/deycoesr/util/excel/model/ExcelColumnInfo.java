@@ -4,10 +4,12 @@ import lombok.Data;
 import lombok.NonNull;
 import lombok.experimental.Accessors;
 import lombok.extern.slf4j.Slf4j;
+import me.deycoesr.util.excel.annotation.Convert;
 import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.exception.NotSupportTypeException;
 import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.loader.LoaderMapper;
+import me.deycoesr.util.excel.loader.impl.LoadCovert;
 import me.deycoesr.util.excel.util.Utils;
 import org.apache.commons.lang3.ArrayUtils;
 
@@ -55,11 +57,6 @@ public final class ExcelColumnInfo {
      * 是否允许空格
      */
     private boolean blank;
-
-    /**
-     * 对于空格是否转换为 null
-     */
-    private boolean blankToNull;
 
     /**
      * 是否有限定值
@@ -124,7 +121,6 @@ public final class ExcelColumnInfo {
             final ExcelColumnInfo result = new ExcelColumnInfo()
                     .setFieldAnnotation(annotation)
                     .setBlank(annotation.blank())
-                    .setBlankToNull(annotation.blankToNull())
                     .setRequire(annotation.require())
                     .setLimitedNumber(annotation.limitedNumber())
                     .setHeadNames(annotation.value());
@@ -134,12 +130,16 @@ public final class ExcelColumnInfo {
             {
                 Class<?> type = field.getType();
                 result.setType(type);
-                Loader<?> loader = LoaderMapper.getLoadFile(type);
+                Loader<?> loader = LoaderMapper.get(type);
                 if (Objects.isNull(loader)) {
-                    throw new NotSupportTypeException(String.format("不支持该类型: %s", type.getName()));
-                } else {
-                    result.setLoader(loader);
+                    Convert convert = field.getAnnotation(Convert.class);
+                    if (Objects.isNull(convert)) {
+                        throw new NotSupportTypeException(String.format("不支持该类型: %s", type.getName()));
+                    } else {
+                        loader = new LoadCovert(convert.value());
+                    }
                 }
+                result.setLoader(loader);
             }
 
             result.setDeleteWhitespaceHeadNames(Utils.deleteWhitespace(annotation.value()));

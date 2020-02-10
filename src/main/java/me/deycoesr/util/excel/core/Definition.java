@@ -15,11 +15,11 @@ public class Definition {
     private Definition() {
     }
 
-    public final static String BLANK_STRING = "";
+    public static final String BLANK_STRING = "";
 
-    public final static Character BLANK_CHARACTER = ' ';
+    public static final Character BLANK_CHARACTER = ' ';
 
-    public final static int MAX_CONSECUTIVE_BLANK_LINES = 10;
+    public static final int MAX_CONSECUTIVE_BLANK_LINES = 10;
 
     public static final ExcelObject DEFAULT_EXCEL_OBJECT = new ExcelObject() {
         @Override
@@ -33,7 +33,7 @@ public class Definition {
         }
 
         @Override
-        public boolean multipleValidateException() {
+        public boolean catchValidateException() {
             return false;
         }
 

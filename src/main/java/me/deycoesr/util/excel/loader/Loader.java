@@ -1,9 +1,9 @@
 package me.deycoesr.util.excel.loader;
 
-import me.deycoesr.util.excel.exception.LoadFiledException;
+import com.sun.istack.internal.Nullable;
+import me.deycoesr.util.excel.exception.LoadException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.poi.ss.usermodel.Cell;
-import org.springframework.lang.Nullable;
 
 /**
  * @author Deycoesr@gmail.com
@@ -17,9 +17,9 @@ public interface Loader<T> {
      *
      * @param cell            excel 单元格
      * @param excelColumnInfo {@link ExcelColumnInfo} 该列的信息
-     * @return 装填的值 可以为 null
-     * @throws LoadFiledException 装载属性失败
+     * @return 装填的值 可以为 {@code null}
+     * @throws LoadException 装载属性失败
      */
     @Nullable
-    T load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadFiledException;
+    T load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadException;
 }
