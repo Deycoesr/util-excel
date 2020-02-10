@@ -24,7 +24,7 @@ import java.lang.annotation.Target;
  * {@link java.util.Date}
  * <p>
  * 如果想要扩展其它类型见 {@link Convert} 和 {@link me.deycoesr.util.excel.core.Converter}
- * 例子: {@link <a href="https://github.com/Deycoesr/util-excel/blob/master/src/test/java/me/deycoesr/util/excel/model/TestModel.java"></a>}
+ * 例子: {@link <a href="https://github.com/Deycoesr/util-excel/blob/master/src/test/java/me/deycoesr/util/excel/example/ExampleModel.java"></a>}
  * </p>
  * </p>
  *
