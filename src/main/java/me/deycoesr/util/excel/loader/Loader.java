@@ -1,9 +1,10 @@
 package me.deycoesr.util.excel.loader;
 
-import com.sun.istack.internal.Nullable;
 import me.deycoesr.util.excel.exception.LoadException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.poi.ss.usermodel.Cell;
+
+import javax.annotation.Nullable;
 
 /**
  * @author Deycoesr@gmail.com

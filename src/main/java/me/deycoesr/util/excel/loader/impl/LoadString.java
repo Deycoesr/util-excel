@@ -1,7 +1,5 @@
 package me.deycoesr.util.excel.loader.impl;
 
-import com.sun.istack.internal.NotNull;
-import com.sun.istack.internal.Nullable;
 import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.exception.LimitedValueException;
 import me.deycoesr.util.excel.exception.NotBlankException;
@@ -12,7 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 
-import java.util.Objects;
+import javax.annotation.Nonnull;
 
 /**
  * @author Deycoesr@gmail.com
@@ -22,7 +20,7 @@ import java.util.Objects;
 public final class LoadString implements Loader<String> {
 
     @SuppressWarnings("deprecation")
-    @NotNull
+    @Nonnull
     @Override
     public final String load(Cell cell, ExcelColumnInfo excelColumnInfo) {
         cell.setCellType(CellType.STRING);

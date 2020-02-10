@@ -1,7 +1,5 @@
 package me.deycoesr.util.excel.common;
 
-import com.sun.istack.internal.NotNull;
-import com.sun.istack.internal.Nullable;
 import me.deycoesr.util.excel.exception.ExceededMaximumException;
 import me.deycoesr.util.excel.exception.ExceededMinimumException;
 import me.deycoesr.util.excel.exception.NotBlankException;
@@ -11,6 +9,8 @@ import org.apache.commons.lang3.math.NumberUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.function.Function;
 
 /**
@@ -35,7 +35,7 @@ public final class LoadNumber {
          * @return 可能返回 {@code null}
          */
         @Nullable
-        R apply(@NotNull Number number);
+        R apply(@Nonnull Number number);
     }
 
     @Nullable
@@ -54,7 +54,7 @@ public final class LoadNumber {
         cellValue = StringUtils.deleteWhitespace(cellValue);
 
         if (NumberUtils.isCreatable(cellValue)) {
-            @NotNull Number resultNumber = NumberUtils.createNumber(cellValue);
+            @Nonnull Number resultNumber = NumberUtils.createNumber(cellValue);
             if (excelColumnInfo.isLimitMaxNumber()) {
                 if (resultNumber.doubleValue() > excelColumnInfo.getMaxNumber().doubleValue()) {
                     if (excelColumnInfo.isLimitedNumber()) {
