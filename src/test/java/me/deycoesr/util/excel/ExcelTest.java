@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.2
+ * @version 0.0.3
  * @since Sunday 29 December 2019 15:26
  */
 @Slf4j
