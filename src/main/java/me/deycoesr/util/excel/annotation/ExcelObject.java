@@ -10,7 +10,6 @@ import java.lang.annotation.Target;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Thursday 28 Nov 2019 10:25
  */
 @Target({ElementType.TYPE})

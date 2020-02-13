@@ -23,7 +23,6 @@ import java.util.Objects;
  * </p>
  *
  * @author Deycoesr@gmail.com
- * @version 0.0.4
  * @since Monday 02 Dec 2019 13:58
  */
 @Slf4j

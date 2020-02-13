@@ -9,7 +9,6 @@ import javax.annotation.Nullable;
  * @param <R> 返回类型
  * @param <V> 参数类型
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Thursday 23 January 2020 14:25
  */
 public interface Converter<V, R> {

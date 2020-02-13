@@ -8,7 +8,6 @@ import javax.annotation.Nullable;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Monday 02 Dec 2019 11:25
  */
 @FunctionalInterface
@@ -22,5 +21,5 @@ public interface Loader<T> {
      * @throws LoadException 装载属性失败
      */
     @Nullable
-    T load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadException;
+    T load(ExcelColumnInfo excelColumnInfo, Cell cell) throws LoadException;
 }

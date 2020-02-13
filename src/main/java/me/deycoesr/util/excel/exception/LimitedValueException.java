@@ -5,7 +5,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Wednesday 27 Nov 2019 11:32
  */
 public class LimitedValueException extends LimitedException {
@@ -19,7 +18,7 @@ public class LimitedValueException extends LimitedException {
         super(msg);
     }
 
-    public LimitedValueException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(excelColumnInfo, cell, message);
+    public LimitedValueException(ExcelColumnInfo excelColumnInfo, Cell cell, String value, String message) {
+        super(excelColumnInfo, cell, value, message);
     }
 }

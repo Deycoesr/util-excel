@@ -29,7 +29,6 @@ import java.lang.annotation.Target;
  * </p>
  *
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Monday 25 Nov 2019 20:19
  */
 @Target({ElementType.FIELD})
@@ -48,18 +47,16 @@ public @interface ExcelColumn {
     boolean require() default true;
 
     /**
-     * 是否允许为 空格, 空白
+     * 是否允许为 {@code null}
      * <p>
-     * 如果为 {@code false} 并且 {@link StringUtils#isBlank(CharSequence)} 值为 {@code true}时
-     * 会抛出 {@link NotBlankException}
-     * </p>
-     * <p>
-     * 如果为 {@code true} 并且 {@link StringUtils#isBlank(CharSequence)} 值为 {@code true}时
-     * 当类型为 {@link String} 和 {@link Character} 时会装载 {@link Definition#BLANK_CHARACTER} 和 {@link Definition#BLANK_STRING}
-     * 其他类型就不会进行装载
+     * 如果为 {@code false} 并且 {@link StringUtils#isBlank(CharSequence)}
+     * 判定结果为 {@code true} 那么就会抛出 {@link NonNullException}
      * </p>
      */
-    boolean blank() default true;
+    boolean nullable() default true;
+
+
+    boolean repeatable() default true;
 
     /**
      * 限制出现的值

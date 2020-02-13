@@ -12,9 +12,9 @@ import java.util.List;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Monday 10 February 2020 21:49
  */
+@SuppressWarnings("all")
 public class CatchValidateExceptionGenerator<T> extends AbstractGenerator<T> {
 
     public CatchValidateExceptionGenerator() {

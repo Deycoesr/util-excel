@@ -7,17 +7,12 @@ import java.lang.annotation.Annotation;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Sunday 15 December 2019 13:57
  */
 public class Definition {
 
     private Definition() {
     }
-
-    public static final String BLANK_STRING = "";
-
-    public static final Character BLANK_CHARACTER = ' ';
 
     public static final int MAX_CONSECUTIVE_BLANK_LINES = 10;
 

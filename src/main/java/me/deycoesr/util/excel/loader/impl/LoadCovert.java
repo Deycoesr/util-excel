@@ -7,7 +7,6 @@ import me.deycoesr.util.excel.exception.NotSupportTypeException;
 import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.loader.LoaderMapper;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
-import me.deycoesr.util.excel.util.Utils;
 import org.apache.poi.ss.usermodel.Cell;
 
 import java.lang.reflect.ParameterizedType;
@@ -16,7 +15,6 @@ import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Friday 24 January 2020 19:41
  */
 public final class LoadCovert implements Loader<Object> {
@@ -27,7 +25,7 @@ public final class LoadCovert implements Loader<Object> {
     private final Class<?> param;
 
     @SuppressWarnings("rawtypes")
-    public LoadCovert(Class<?> aClass) {
+    public LoadCovert(final Class<?> aClass) {
         try {
             converter = (Converter) aClass.newInstance();
             Type[] genericInterfaces = aClass.getGenericInterfaces();
@@ -51,11 +49,8 @@ public final class LoadCovert implements Loader<Object> {
 
     @Override
     @SuppressWarnings("unchecked")
-    public final Object load(Cell cell, ExcelColumnInfo excelColumnInfo) throws LoadException {
-        Object load = loader.load(cell, excelColumnInfo);
-        if (Utils.isLoadNullValue(load)) {
-            return null;
-        }
-        return converter.convertToTargetObject(param.cast(load));
+    public final Object load(final ExcelColumnInfo excelColumnInfo, final Cell cell) throws LoadException {
+        final Object load = loader.load(excelColumnInfo, cell);
+        return Objects.isNull(load) ? null : converter.convertToTargetObject(param.cast(load));
     }
 }

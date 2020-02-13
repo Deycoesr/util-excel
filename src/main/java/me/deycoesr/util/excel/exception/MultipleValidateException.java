@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.2
  * @since Monday 02 Dec 2019 11:06
  */
 public class MultipleValidateException extends ValidateException {

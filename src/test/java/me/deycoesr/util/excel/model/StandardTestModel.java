@@ -13,7 +13,6 @@ import java.util.Date;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Monday 10 February 2020 22:30
  */
 @Data

@@ -6,7 +6,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Monday 02 Dec 2019 10:56
  */
 public class ValidateException extends LoadException {
@@ -21,8 +20,12 @@ public class ValidateException extends LoadException {
         super(msg);
     }
 
-    public ValidateException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(Utils.getExceptionMessagePrefix(excelColumnInfo, cell.getRowIndex()) + message);
+    public ValidateException(ExcelColumnInfo info, Cell cell, String value, String message) {
+        super(Utils.getExceptionMessagePrefix(info, cell, value).append(message).toString());
+    }
+
+    public ValidateException(ExcelColumnInfo.PositionInfo info, String msg) {
+        super(Utils.getExceptionMessagePrefix(info.getColumnName(), info.getRowIndex(), info.getValue()).append(msg).toString());
     }
 
 }

@@ -13,7 +13,6 @@ import java.util.Date;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Sunday 29 December 2019 15:35
  */
 @Data
@@ -31,7 +30,7 @@ public class CatchValidateTestModel {
     private String address;
 
     @Convert(GenderEnumConverter.class)
-    @ExcelColumn(value = {"性别"}, limitedValues = {"男", "女"})
+    @ExcelColumn(value = {"性别"}, limitedValues = {"男", "女"}, repeatable = false)
     private GenderEnum gender;
 
     @ExcelColumn({"电话", "手机号"})
@@ -40,7 +39,7 @@ public class CatchValidateTestModel {
     @ExcelColumn({"email", "电子邮件"})
     private String email;
 
-    @ExcelColumn(value = {"余额"}, maxNumber = 100, limitedNumber = true, minNumber = 30)
+    @ExcelColumn(value = {"余额"}, maxNumber = 100, limitedNumber = true, minNumber = 30, nullable = false)
     private BigDecimal money;
 
     @ExcelColumn({"时间"})

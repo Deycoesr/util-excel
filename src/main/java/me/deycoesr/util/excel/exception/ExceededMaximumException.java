@@ -5,7 +5,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Tuesday 26 Nov 2019 09:57
  */
 public class ExceededMaximumException extends LimitedNumberException {
@@ -19,7 +18,7 @@ public class ExceededMaximumException extends LimitedNumberException {
         super(msg);
     }
 
-    public ExceededMaximumException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(excelColumnInfo, cell, message);
+    public ExceededMaximumException(ExcelColumnInfo excelColumnInfo, Cell cell, String value, String message) {
+        super(excelColumnInfo, cell, value, message);
     }
 }

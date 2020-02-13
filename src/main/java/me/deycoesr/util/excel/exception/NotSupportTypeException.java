@@ -2,7 +2,6 @@ package me.deycoesr.util.excel.exception;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.2
  * @since Monday 16 December 2019 17:20
  */
 public class NotSupportTypeException extends ExcelHandleException {

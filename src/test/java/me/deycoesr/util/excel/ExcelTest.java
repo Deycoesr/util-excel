@@ -17,7 +17,6 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Sunday 29 December 2019 15:26
  */
 @Slf4j
@@ -31,7 +30,7 @@ public class ExcelTest {
     @Test
     public void baseTest() throws FileNotFoundException {
         FileInputStream fis = new FileInputStream(MAIN_PATH + "TEST.xlsx");
-        List<CatchValidateTestModel> read = ExcelReader.read(CatchValidateTestModel.class, fis);
+        List<StandardTestModel> read = ExcelReader.read(StandardTestModel.class, fis);
         Assert.assertFalse(read.isEmpty());
         read.forEach(item -> log.info(item.toString()));
     }

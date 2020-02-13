@@ -4,7 +4,6 @@ import lombok.Getter;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Thursday 23 January 2020 12:14
  */
 @Getter

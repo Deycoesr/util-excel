@@ -7,7 +7,6 @@ import java.text.ParseException;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Wednesday 27 Nov 2019 22:54
  */
 public class DateParseException extends ValidateException {
@@ -26,8 +25,8 @@ public class DateParseException extends ValidateException {
         super(msg);
     }
 
-    public DateParseException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(excelColumnInfo, cell, message);
+    public DateParseException(ExcelColumnInfo excelColumnInfo, Cell cell, String value, String message) {
+        super(excelColumnInfo, cell, value, message);
     }
 
 }

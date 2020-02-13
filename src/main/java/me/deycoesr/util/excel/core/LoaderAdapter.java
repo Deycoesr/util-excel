@@ -11,7 +11,6 @@ import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Saturday 14 December 2019 16:23
  */
 public class LoaderAdapter<T> {
@@ -68,10 +67,9 @@ public class LoaderAdapter<T> {
 
     public final void loadObj(Cell cell,
                               ExcelColumnInfo excelColumnInfo) {
-
         if (Objects.nonNull(cell)) {
-            Object value = excelColumnInfo.getLoader().load(cell, excelColumnInfo);
-            if (Utils.nonLoadNullValue(value)) {
+            Object value = excelColumnInfo.getLoader().load(excelColumnInfo, cell);
+            if (Objects.nonNull(value)) {
                 Method method;
                 try {
                     method = clazz.getMethod(excelColumnInfo.getMethodName(), excelColumnInfo.getType());

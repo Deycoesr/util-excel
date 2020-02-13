@@ -5,7 +5,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Tuesday 26 Nov 2019 10:00
  */
 public class ExceededMinimumException extends LimitedNumberException {
@@ -19,7 +18,7 @@ public class ExceededMinimumException extends LimitedNumberException {
         super(msg);
     }
 
-    public ExceededMinimumException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(excelColumnInfo, cell, message);
+    public ExceededMinimumException(ExcelColumnInfo excelColumnInfo, Cell cell, String value, String message) {
+        super(excelColumnInfo, cell, value, message);
     }
 }

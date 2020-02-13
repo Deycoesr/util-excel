@@ -1,43 +1,51 @@
 package me.deycoesr.util.excel.loader.impl;
 
-import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.exception.LimitedValueException;
-import me.deycoesr.util.excel.exception.NotBlankException;
+import me.deycoesr.util.excel.exception.NonNullException;
+import me.deycoesr.util.excel.exception.ValidateException;
 import me.deycoesr.util.excel.loader.Loader;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
+import me.deycoesr.util.excel.util.Utils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 
-import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Monday 02 Dec 2019 11:37
  */
 public final class LoadString implements Loader<String> {
 
+    public static final LoadString INSTANCE = new LoadString();
+
+    private LoadString() {
+    }
+
     @SuppressWarnings("deprecation")
-    @Nonnull
+    @Nullable
     @Override
-    public final String load(Cell cell, ExcelColumnInfo excelColumnInfo) {
+    public final String load(final ExcelColumnInfo excelColumnInfo, final Cell cell) {
         cell.setCellType(CellType.STRING);
         String cellValue = cell.getStringCellValue();
         if (StringUtils.isBlank(cellValue)) {
-            if (excelColumnInfo.isBlank()) {
-                return Definition.BLANK_STRING;
+            if (excelColumnInfo.isNullable()) {
+                return null;
             } else {
-                throw new NotBlankException(excelColumnInfo, cell, "不能为空");
+                throw new NonNullException(excelColumnInfo, cell, cellValue, "不能为空");
             }
         } else {
             if (excelColumnInfo.isHaveLimitedValues()) {
                 if (!ArrayUtils.contains(excelColumnInfo.getDeleteWhitespaceLimitedValues(), StringUtils.deleteWhitespace(cellValue))) {
-                    throw new LimitedValueException(excelColumnInfo, cell, "只能为 " + String.join(" 或 ", excelColumnInfo.getLimitedValues()));
+                    throw new LimitedValueException(excelColumnInfo, cell, cellValue, "只能为 " + String.join(" 或 ", excelColumnInfo.getLimitedValues()));
                 }
             }
-            return cellValue.trim();
+            cellValue = cellValue.trim();
+            excelColumnInfo.duplicateDataCheck(excelColumnInfo, cell, cellValue);
+            return cellValue;
         }
     }
 

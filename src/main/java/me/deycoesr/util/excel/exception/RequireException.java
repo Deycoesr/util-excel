@@ -5,7 +5,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.3
  * @since Wednesday 27 Nov 2019 23:25
  */
 public class RequireException extends ValidateException {
@@ -20,7 +19,7 @@ public class RequireException extends ValidateException {
         super(msg);
     }
 
-    public RequireException(ExcelColumnInfo excelColumnInfo, Cell cell, String message) {
-        super(excelColumnInfo, cell, message);
+    public RequireException(ExcelColumnInfo excelColumnInfo, Cell cell, String value, String message) {
+        super(excelColumnInfo, cell, value, message);
     }
 }

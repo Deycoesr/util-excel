@@ -19,7 +19,6 @@ import java.util.*;
 
 /**
  * @author Deycoesr@gmail.com
- * @version 0.0.1
  * @since Monday 10 February 2020 21:47
  */
 @Slf4j
@@ -85,13 +84,13 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
         }
     }
 
-    private Map<String, ExcelColumnInfo> getExcelColumnInfoMap(Field[] declaredFields) {
+    private Map<String, ExcelColumnInfo> getExcelColumnInfoMap(Field[] declaredFields, int lastRowNum) {
         Map<String, ExcelColumnInfo> excelColumnInfoMap = new HashMap<>(declaredFields.length);
         // 获得属性
         for (Field declaredField : declaredFields) {
             ExcelColumn annotation = declaredField.getAnnotation(ExcelColumn.class);
             if (Objects.nonNull(annotation)) {
-                excelColumnInfoMap.put(declaredField.getName(), ExcelColumnInfo.Builder.build(annotation, declaredField));
+                excelColumnInfoMap.put(declaredField.getName(), new ExcelColumnInfo(annotation, declaredField, lastRowNum));
             }
         }
         return excelColumnInfoMap;
@@ -99,7 +98,8 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
 
     @Override
     public final List<T> generate(Class<T> targetClass, Sheet targetSheet, int headRow) {
-        Map<String, ExcelColumnInfo> excelColumnInfoMap = getExcelColumnInfoMap(targetClass.getDeclaredFields());
+        final int lastRowNum = targetSheet.getPhysicalNumberOfRows();
+        Map<String, ExcelColumnInfo> excelColumnInfoMap = getExcelColumnInfoMap(targetClass.getDeclaredFields(), lastRowNum);
         fullHead(targetSheet.getRow(headRow), excelColumnInfoMap);
         int qualified = 0;
         Iterator<Map.Entry<String, ExcelColumnInfo>> iterator = excelColumnInfoMap.entrySet().iterator();
@@ -118,7 +118,6 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
             log.warn("未找到相匹配的列");
             return Collections.emptyList();
         }
-        final int lastRowNum = targetSheet.getPhysicalNumberOfRows();
         List<T> result = new LinkedList<>();
         LoaderAdapter<T> loaderAdapter = new LoaderAdapter<>(targetClass, qualified);
         Collection<ExcelColumnInfo> excelColumnInfos = excelColumnInfoMap.values();
