@@ -1,15 +1,21 @@
 package me.deycoesr.util.excel.model;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 import me.deycoesr.util.excel.annotation.Convert;
 import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.annotation.ExcelObject;
+import me.deycoesr.util.excel.core.generator.GenerationMode;
 import me.deycoesr.util.excel.enums.GenderEnum;
 import me.deycoesr.util.excel.enums.convert.GenderEnumConverter;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
@@ -17,7 +23,7 @@ import java.util.Date;
  */
 @Data
 @Accessors(chain = true)
-@ExcelObject(catchValidateException = true)
+@ExcelObject(generationMode = GenerationMode.CATCH_VALIDATE_EXCEPTION)
 public class CatchValidateTestModel {
 
     @ExcelColumn({"名字"})

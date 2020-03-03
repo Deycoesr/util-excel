@@ -1,5 +1,6 @@
 package me.deycoesr.util.excel.annotation;
 
+import me.deycoesr.util.excel.core.generator.GenerationMode;
 import me.deycoesr.util.excel.exception.MultipleValidateException;
 import org.apache.commons.lang3.StringUtils;
 
@@ -26,6 +27,14 @@ public @interface ExcelObject {
      * 如果有异常最终会抛出 {@link MultipleValidateException}
      */
     boolean catchValidateException() default false;
+
+
+    /**
+     * 生成模式
+     *
+     * @see GenerationMode
+     */
+    GenerationMode generationMode() default GenerationMode.STANDARD;
 
     /**
      * excel sheet 的编号

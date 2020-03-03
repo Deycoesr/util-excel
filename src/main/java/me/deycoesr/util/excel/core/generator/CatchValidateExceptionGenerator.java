@@ -1,6 +1,7 @@
 package me.deycoesr.util.excel.core.generator;
 
 import me.deycoesr.util.excel.core.LoaderAdapter;
+import me.deycoesr.util.excel.exception.MultipleValidateException;
 import me.deycoesr.util.excel.exception.RequireException;
 import me.deycoesr.util.excel.exception.ValidateException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
@@ -17,13 +18,16 @@ import java.util.List;
 @SuppressWarnings("all")
 public class CatchValidateExceptionGenerator<T> extends AbstractGenerator<T> {
 
-    public CatchValidateExceptionGenerator() {
-        super(true);
+    private final ThreadLocal<MultipleValidateException> exception = new ThreadLocal<>();
+
+    @Override
+    void startEvent() {
+        exception.set(new MultipleValidateException());
     }
 
     @Override
     void requireExceptionEvent(ExcelColumnInfo info) {
-        exception.add(new RequireException("[ " + String.join(" 或 ", info.getHeadNames())
+        exception.get().add(new RequireException("[ " + String.join(" 或 ", info.getHeadNames())
                 + " ] 是必要的列"));
     }
 
@@ -34,16 +38,21 @@ public class CatchValidateExceptionGenerator<T> extends AbstractGenerator<T> {
             try {
                 loaderAdapter.loadObj(cell, excelColumnInfo);
             } catch (ValidateException e) {
-                exception.add(e);
+                exception.get().add(e);
             }
         }
     }
 
     @Override
-    void hasExceptionEvent(List<T> finalResult) {
-        if (exception.hasException()) {
-            exception.setFinalResult(finalResult);
-            exception.throwThis();
+    void finishEvent(List<T> result) {
+        MultipleValidateException multipleValidateException = exception.get();
+        if (multipleValidateException.hasException()) {
+            try {
+                multipleValidateException.setFinalResult(result);
+                multipleValidateException.throwThis();
+            } finally {
+                exception.remove();
+            }
         }
     }
 }

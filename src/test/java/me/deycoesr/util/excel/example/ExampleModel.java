@@ -8,6 +8,7 @@ import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.annotation.ExcelObject;
 import me.deycoesr.util.excel.core.Converter;
 import me.deycoesr.util.excel.core.ExcelReader;
+import me.deycoesr.util.excel.core.generator.GenerationMode;
 import me.deycoesr.util.excel.model.CatchValidateTestModel;
 import org.apache.commons.lang3.StringUtils;
 
@@ -23,7 +24,7 @@ import java.util.List;
  */
 @Data
 @Accessors(chain = true)
-@ExcelObject(catchValidateException = true)
+@ExcelObject(generationMode = GenerationMode.CATCH_VALIDATE_EXCEPTION)
 public class ExampleModel {
 
     @ExcelColumn({"名字"})

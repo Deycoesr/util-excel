@@ -2,6 +2,7 @@ package me.deycoesr.util.excel.core;
 
 
 import me.deycoesr.util.excel.annotation.ExcelObject;
+import me.deycoesr.util.excel.core.generator.GenerationMode;
 
 import java.lang.annotation.Annotation;
 
@@ -30,6 +31,11 @@ public class Definition {
         @Override
         public boolean catchValidateException() {
             return false;
+        }
+
+        @Override
+        public GenerationMode generationMode() {
+            return GenerationMode.STANDARD;
         }
 
         @Override

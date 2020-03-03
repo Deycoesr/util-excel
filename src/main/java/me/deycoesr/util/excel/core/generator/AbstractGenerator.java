@@ -5,7 +5,6 @@ import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.core.Generator;
 import me.deycoesr.util.excel.core.LoaderAdapter;
-import me.deycoesr.util.excel.exception.MultipleValidateException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -24,19 +23,10 @@ import java.util.*;
 @Slf4j
 public abstract class AbstractGenerator<T> implements Generator<T> {
 
-    protected final MultipleValidateException exception;
-
-    private final boolean multipleValidate;
-
-    public AbstractGenerator(boolean multipleValidate) {
-        if (multipleValidate) {
-            this.multipleValidate = true;
-            exception = new MultipleValidateException();
-        } else {
-            this.multipleValidate = false;
-            this.exception = null;
-        }
-    }
+    /**
+     * 开始事件
+     */
+    abstract void startEvent();
 
     /**
      * 检测到缺失一列调用的事件
@@ -57,12 +47,11 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
                                Row row);
 
     /**
-     * 只有在 {@link #multipleValidate} 等于 {@code true} 并且 {@link #exception} 不等于 {@code null} 并且
-     * {@link MultipleValidateException#hasException} 为 {@code true} 时才会触发该事件
+     * 完成事件
      *
-     * @param finalResult 最终结果
+     * @param result 最终返回的结果
      */
-    abstract void hasExceptionEvent(List<T> finalResult);
+    abstract void finishEvent(List<T> result);
 
     @SuppressWarnings("deprecation")
     private void fullHead(Row head, Map<String, ExcelColumnInfo> excelColumnInfoMap) {
@@ -98,7 +87,10 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
 
     @Override
     public final List<T> generate(Class<T> targetClass, Sheet targetSheet, int headRow) {
-        final int lastRowNum = targetSheet.getPhysicalNumberOfRows();
+
+        startEvent();
+
+        int lastRowNum = targetSheet.getPhysicalNumberOfRows();
         Map<String, ExcelColumnInfo> excelColumnInfoMap = getExcelColumnInfoMap(targetClass.getDeclaredFields(), lastRowNum);
         fullHead(targetSheet.getRow(headRow), excelColumnInfoMap);
         int qualified = 0;
@@ -108,7 +100,9 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
             if (!value.isHasCell()) {
                 iterator.remove();
                 if (value.isRequire()) {
+
                     requireExceptionEvent(value);
+
                 }
             } else {
                 ++qualified;
@@ -118,8 +112,9 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
             log.warn("未找到相匹配的列");
             return Collections.emptyList();
         }
+
         List<T> result = new LinkedList<>();
-        LoaderAdapter<T> loaderAdapter = new LoaderAdapter<>(targetClass, qualified);
+        LoaderAdapter<T> loaderAdapter = new LoaderAdapter<>(targetClass);
         Collection<ExcelColumnInfo> excelColumnInfos = excelColumnInfoMap.values();
         int consecutiveBlankLines = 0;
         for (int i = headRow + 1; i <= lastRowNum; i++) {
@@ -141,9 +136,8 @@ public abstract class AbstractGenerator<T> implements Generator<T> {
                 result.add(loaderAdapter.getObj());
             }
         }
-        if (multipleValidate) {
-            hasExceptionEvent(result);
-        }
+
+        finishEvent(result);
 
         return result;
     }

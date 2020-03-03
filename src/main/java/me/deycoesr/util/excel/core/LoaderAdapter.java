@@ -2,7 +2,6 @@ package me.deycoesr.util.excel.core;
 
 import me.deycoesr.util.excel.exception.ExcelHandleException;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
-import me.deycoesr.util.excel.util.Utils;
 import org.apache.poi.ss.usermodel.Cell;
 
 import java.lang.reflect.InvocationTargetException;
@@ -15,29 +14,23 @@ import java.util.Objects;
  */
 public class LoaderAdapter<T> {
 
-    private final int qualified;
-
-    private int nullCellCounter = 0;
-
     private T obj;
 
     private Class<T> clazz;
 
     private boolean initialObj;
 
-    public LoaderAdapter(Class<T> clazz, int qualified) {
+    public LoaderAdapter(Class<T> clazz) {
         this.clazz = clazz;
-        this.qualified = qualified;
         this.obj = newInstance();
         this.initialObj = true;
     }
 
     @SuppressWarnings({"unchecked", "unused"})
-    public LoaderAdapter(T obj, int qualified) {
+    public LoaderAdapter(T obj) {
         this.obj = obj;
         this.initialObj = true;
         this.clazz = (Class<T>) obj.getClass();
-        this.qualified = qualified;
     }
 
     public final T getObj() {

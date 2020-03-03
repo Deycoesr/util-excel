@@ -47,12 +47,8 @@ public class ExcelReader {
             } else {
                 sheet = workbook.getSheet(annotation.sheetName());
             }
-            Generator<T> generator;
-            if (annotation.catchValidateException()) {
-                generator = new CatchValidateExceptionGenerator<>();
-            } else {
-                generator = new StandardGenerator<>();
-            }
+            @SuppressWarnings("unchecked")
+            Generator<T> generator = (Generator<T>) annotation.generationMode().getGenerator();
             result = generator.generate(targetClass, sheet, headRow);
         } catch (IOException e) {
             throw new ExcelHandleException(e.getMessage());

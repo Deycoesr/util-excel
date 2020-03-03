@@ -15,8 +15,9 @@ import java.util.List;
  */
 public class StandardGenerator<T> extends AbstractGenerator<T> {
 
-    public StandardGenerator() {
-        super(false);
+
+    @Override
+    void startEvent() {
     }
 
     @Override
@@ -34,6 +35,6 @@ public class StandardGenerator<T> extends AbstractGenerator<T> {
     }
 
     @Override
-    void hasExceptionEvent(List<T> finalResult) {
+    void finishEvent(List<T> result) {
     }
 }

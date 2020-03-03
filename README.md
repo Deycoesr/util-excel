@@ -1,19 +1,25 @@
 ##### 例子:
 ```java
+package me.deycoesr.util.excel.example;
+
 import lombok.Data;
 import lombok.Getter;
 import lombok.experimental.Accessors;
-import me.deycoesr.util.excel.annotation.Convert;
-import me.deycoesr.util.excel.annotation.ExcelColumn;
-import me.deycoesr.util.excel.annotation.ExcelObject;
-import me.deycoesr.util.excel.core.Converter;
-import me.deycoesr.util.excel.core.ExcelReader;
+import me.deycoesr.util.excel.annotation.*;
+import me.deycoesr.util.excel.core.*;
+import me.deycoesr.util.excel.core.generator.GenerationMode;
 import me.deycoesr.util.excel.model.CatchValidateTestModel;
 import org.apache.commons.lang3.StringUtils;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
 @Data
 @Accessors(chain = true)
-@ExcelObject(catchValidateException = true)
+@ExcelObject(generationMode = GenerationMode.CATCH_VALIDATE_EXCEPTION)
 public class ExampleModel {
 
     @ExcelColumn({"名字"})
@@ -71,7 +77,7 @@ public class ExampleModel {
     @ExcelColumn(value = "信息", require = false)
     private String message;
 
-    private final static String MEAN_PATH = TestModel.class.getResource("/").getPath();
+    private final static String MEAN_PATH = CatchValidateTestModel.class.getResource("/").getPath();
 
     public static void main(String[] args) throws FileNotFoundException {
         FileInputStream fis = new FileInputStream(MEAN_PATH + "TEST.xlsx");
@@ -79,5 +85,6 @@ public class ExampleModel {
         read.forEach(System.out::println);
     }
 }
+
 ```
 了解更多功能见 [@ExcelColumn](https://github.com/Deycoesr/util-excel/blob/master/src/main/java/me/deycoesr/util/excel/annotation/ExcelColumn.java) 和 [@ExcelObject](https://github.com/Deycoesr/util-excel/blob/master/src/main/java/me/deycoesr/util/excel/annotation/ExcelObject.java) 

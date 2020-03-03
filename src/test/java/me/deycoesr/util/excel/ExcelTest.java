@@ -75,19 +75,13 @@ public class ExcelTest {
         for (int j = 0; j < 6; j++) {
             new Thread(() -> {
                 for (int i = 0; i < 3000; i++) {
-                    List<CatchValidateTestModel> handle = null;
                     try {
-                        handle = ExcelReader.read(CatchValidateTestModel.class, new FileInputStream(MAIN_PATH + "TEST.xlsx"));
-                    } catch (FileNotFoundException ignored) {
+                        ExcelReader.read(CatchValidateTestModel.class, new FileInputStream(MAIN_PATH + "TEST.xlsx"));
+                    } catch (FileNotFoundException e) {
+                        e.printStackTrace();
+                    } catch (MultipleValidateException ignore) {
                     }
-                    if (Objects.isNull(handle)) {
-                        throw new RuntimeException();
-                    } else {
-                        System.err.println("-----------------------------------------------");
-                        handle.parallelStream()
-                                .map(item -> item.setName(String.valueOf(Thread.currentThread().getId())))
-                                .forEach(System.out::println);
-                    }
+                    log.info("each number [{}]", i);
                 }
             }).start();
         }
