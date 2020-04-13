@@ -16,7 +16,7 @@ public class LoaderAdapter<T> {
 
     private T obj;
 
-    private Class<T> clazz;
+    private final Class<T> clazz;
 
     private boolean initialObj;
 

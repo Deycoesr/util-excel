@@ -1,15 +1,13 @@
 package me.deycoesr.util.excel.core;
 
-import lombok.NonNull;
-import lombok.extern.slf4j.Slf4j;
 import me.deycoesr.util.excel.annotation.ExcelObject;
-import me.deycoesr.util.excel.core.generator.CatchValidateExceptionGenerator;
-import me.deycoesr.util.excel.core.generator.StandardGenerator;
 import me.deycoesr.util.excel.exception.ExcelHandleException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,10 +23,12 @@ import java.util.Objects;
  * @author Deycoesr@gmail.com
  * @since Monday 02 Dec 2019 13:58
  */
-@Slf4j
 public class ExcelReader {
 
-    public static <T> List<T> read(@NonNull Class<T> targetClass, @NonNull InputStream inputStream) {
+    public static <T> List<T> read(Class<T> targetClass, InputStream inputStream) {
+        if (Objects.isNull(targetClass) || Objects.isNull(inputStream)) {
+            throw new NullPointerException();
+        }
         ExcelObject annotation = targetClass.getAnnotation(ExcelObject.class);
         if (Objects.isNull(annotation)) {
             annotation = Definition.DEFAULT_EXCEL_OBJECT;

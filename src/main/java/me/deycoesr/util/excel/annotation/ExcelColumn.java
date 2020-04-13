@@ -1,7 +1,6 @@
 package me.deycoesr.util.excel.annotation;
 
 
-import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.exception.*;
 import org.apache.commons.lang3.StringUtils;
 

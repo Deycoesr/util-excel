@@ -1,6 +1,5 @@
 package me.deycoesr.util.excel.common;
 
-import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.exception.ExceededMaximumException;
 import me.deycoesr.util.excel.exception.ExceededMinimumException;
 import me.deycoesr.util.excel.exception.NumberParseException;

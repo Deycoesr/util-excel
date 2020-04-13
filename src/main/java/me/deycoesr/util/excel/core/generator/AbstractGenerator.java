@@ -12,6 +12,8 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -20,8 +22,9 @@ import java.util.*;
  * @author Deycoesr@gmail.com
  * @since Monday 10 February 2020 21:47
  */
-@Slf4j
 public abstract class AbstractGenerator<T> implements Generator<T> {
+
+    private static final Logger log = LoggerFactory.getLogger(AbstractGenerator.class);
 
     /**
      * 开始事件
