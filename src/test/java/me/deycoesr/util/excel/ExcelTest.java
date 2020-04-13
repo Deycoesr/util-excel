@@ -12,8 +12,7 @@ import org.junit.Test;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * @author Deycoesr@gmail.com
@@ -71,19 +70,23 @@ public class ExcelTest {
     /**
      * 并发测试
      */
-    public static void main(String[] args) {
-        for (int j = 0; j < 6; j++) {
+    @Test
+    public void concurrencyTest() throws InterruptedException {
+        int threadNum = 7;
+        CountDownLatch countDownLatch = new CountDownLatch(6);
+        for (int j = 0; j < threadNum; j++) {
             new Thread(() -> {
-                for (int i = 0; i < 3000; i++) {
+                for (int i = 0; i < 300; i++) {
                     try {
                         ExcelReader.read(CatchValidateTestModel.class, new FileInputStream(MAIN_PATH + "TEST.xlsx"));
                     } catch (FileNotFoundException e) {
                         e.printStackTrace();
-                    } catch (MultipleValidateException ignore) {
+                    } catch (MultipleValidateException ignored) {
                     }
-                    log.info("each number [{}]", i);
                 }
+                countDownLatch.countDown();
             }).start();
         }
+        countDownLatch.await();
     }
 }

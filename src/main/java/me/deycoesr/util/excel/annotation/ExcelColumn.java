@@ -55,7 +55,9 @@ public @interface ExcelColumn {
      */
     boolean nullable() default true;
 
-
+    /**
+     * 是否允许重复
+     */
     boolean repeatable() default true;
 
     /**
