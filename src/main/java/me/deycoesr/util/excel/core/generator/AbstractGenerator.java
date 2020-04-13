@@ -1,6 +1,5 @@
 package me.deycoesr.util.excel.core.generator;
 
-import lombok.extern.slf4j.Slf4j;
 import me.deycoesr.util.excel.annotation.ExcelColumn;
 import me.deycoesr.util.excel.core.Definition;
 import me.deycoesr.util.excel.core.Generator;

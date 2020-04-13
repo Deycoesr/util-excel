@@ -1,11 +1,12 @@
 package me.deycoesr.util.excel.util;
 
-import lombok.NonNull;
 import me.deycoesr.util.excel.model.ExcelColumnInfo;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.math3.exception.NullArgumentException;
 import org.apache.poi.ss.usermodel.Cell;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * @author Deycoesr@gmail.com
@@ -16,13 +17,22 @@ public final class Utils {
     private Utils() {
     }
 
-    public static String toFirstUpperCase(@NonNull String str) {
+    public static String toFirstUpperCase(String str) {
+        if (Objects.isNull(str)) {
+            throw new NullArgumentException();
+        }
         final char[] chars = str.toCharArray();
         chars[0] = Character.toUpperCase(chars[0]);
         return new String(chars);
     }
 
-    public static String[] deleteWhitespace(@NonNull String[] strings) {
+    public static String[] deleteWhitespace(String[] strings) {
+        if (Objects.isNull(strings)) {
+            throw new NullArgumentException();
+        }
+        if (strings.length == 0) {
+            return strings;
+        }
         return Arrays.stream(strings).map(StringUtils::deleteWhitespace).toArray(String[]::new);
     }
 
