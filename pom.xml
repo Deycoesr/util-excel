@@ -20,7 +20,7 @@
         <!--==================================== version ========================================-->
         <commons-lang3.version>3.9</commons-lang3.version>
         <jsr305.version>3.0.2</jsr305.version>
-        <junit.version>4.12</junit.version>
+        <junit.version>4.13.1</junit.version>
         <lombok.version>1.18.10</lombok.version>
         <poi-ooxml.version>4.1.1</poi-ooxml.version>
         <poi.version>4.1.1</poi.version>
