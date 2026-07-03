@@ -22,7 +22,7 @@
         <jsr305.version>3.0.2</jsr305.version>
         <junit.version>4.13.1</junit.version>
         <lombok.version>1.18.10</lombok.version>
-        <poi-ooxml.version>4.1.1</poi-ooxml.version>
+        <poi-ooxml.version>5.4.0</poi-ooxml.version>
         <poi.version>4.1.1</poi.version>
         <spring-boot-starter-logging.version>2.1.4.RELEASE</spring-boot-starter-logging.version>
     </properties>
